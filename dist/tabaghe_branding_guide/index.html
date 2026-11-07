@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>راهنمای هویت برند مینیمال استودیو طبقه</title>
+  <style>
+/* ==========================================================================
+   Tabaghe Persian Carousel Core CSS
+   Standard 1080x1350 Instagram Portrait (4:5 Ratio)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* User Custom Font Placeholders (Users can drop their fonts into fonts/ and define here) */
+@font-face {
+  font-family: 'CustomBrandFont';
+  src: local('Vazirmatn'), url('../fonts/custom-font.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --slide-width: 1080px;
+  --slide-height: 1350px;
+  --font-persian: 'Vazirmatn', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif;
+  --font-latin: system-ui, -apple-system, sans-serif;
+  --line-height-persian: 1.72;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: #08090a;
+  color: #f3f4f6;
+  font-family: var(--font-persian);
+  direction: rtl;
+  text-align: right;
+  line-height: var(--line-height-persian);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Container for all slides */
+.carousel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* Individual Instagram Portrait Slide (1080x1350) */
+.carousel-slide {
+  position: relative;
+  width: var(--slide-width);
+  height: var(--slide-height);
+  min-width: var(--slide-width);
+  min-height: var(--slide-height);
+  max-width: var(--slide-width);
+  max-height: var(--slide-height);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Slide Content Wrapper with Instagram Safe Margins */
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 130px 80px 140px 80px;
+}
+
+/* Header: Brand Mark & Category Tracker */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-bottom: 24px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtext {
+  font-size: 15px;
+  font-family: var(--font-latin);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.category-kicker {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Main Body Area */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+/* Footer: Handle, Slide Counter, Swipe Indicator */
+.slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-top: 24px;
+  font-size: 19px;
+  color: var(--text-muted, #9ca3af);
+}
+
+.footer-handle {
+  font-family: var(--font-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.footer-counter {
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.swipe-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+
+.swipe-arrow {
+  display: inline-block;
+  transform: rotate(180deg); /* Left-pointing arrow for RTL swipe to next */
+  font-size: 20px;
+}
+
+/* Bidirectional & Latin Text Isolation */
+.latin-isolate {
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+  font-family: var(--font-latin);
+  padding: 0 4px;
+}
+
+/* Persian Emphasis & Quotes */
+.quote-highlight {
+  position: relative;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   Design System: Editorial (سبک تحریریه مینیمال و متفکرانه)
+   Ideal for: Essays, Thought Leadership, Deep Insights, Brand Philosophy
+   ========================================================================== */
+
+.editorial-theme {
+  --bg-color: #0d0f12;
+  --surface-color: #16181d;
+  --text-main: #f3f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --color-accent: #ccff00;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+.editorial-theme .carousel-slide {
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+/* Background Subtle Gradient & Grid lines */
+.editorial-theme .carousel-slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 10% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Slide 1: Hook */
+.editorial-theme .hook-title {
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -1.5px;
+  margin-bottom: 32px;
+}
+
+.editorial-theme .hook-title .highlight {
+  color: var(--color-accent);
+  display: inline-block;
+  position: relative;
+}
+
+.editorial-theme .hook-subtitle {
+  font-size: 26px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 860px;
+}
+
+/* Value Slide: Editorial Article Block */
+.editorial-theme .content-lead {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.45;
+  margin-bottom: 30px;
+  color: var(--text-main);
+  border-right: 4px solid var(--color-accent);
+  padding-right: 24px;
+}
+
+.editorial-theme .content-body {
+  font-size: 24px;
+  line-height: 1.85;
+  color: var(--text-secondary);
+  margin-bottom: 36px;
+}
+
+.editorial-theme .pull-quote {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 36px 40px;
+  margin-top: 24px;
+  position: relative;
+}
+
+.editorial-theme .pull-quote-text {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+.editorial-theme .pull-quote-author {
+  font-size: 18px;
+  color: var(--color-accent);
+  margin-top: 16px;
+  display: block;
+}
+
+/* Summary / Cheat-sheet Slide */
+.editorial-theme .takeaways-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.editorial-theme .takeaway-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+}
+
+.editorial-theme .takeaway-number {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.editorial-theme .takeaway-text h4 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.editorial-theme .takeaway-text p {
+  font-size: 19px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* CTA Slide */
+.editorial-theme .cta-box {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 56px 48px;
+  text-align: center;
+}
+
+.editorial-theme .cta-title {
+  font-size: 46px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.editorial-theme .cta-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-accent);
+  color: #0d0f12;
+  font-size: 22px;
+  font-weight: 800;
+  padding: 18px 44px;
+  border-radius: 999px;
+  margin-top: 32px;
+}
+
+  </style>
+</head>
+<body class="editorial-theme">
+  <main class="carousel-container">
+
+        <section class="carousel-slide" id="slide-1">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">هویت برند و دیزاین معاصر</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="magazine-badge bold-tag">استراتژی دیزاین ۲۰۲۶</div>
+          <h1 class="hook-title">چرا برندهای مدرن نیاز به یک <span class="highlight">روایت مینیمال</span> دارند؟</h1>
+          <p class="hook-subtitle">در دنیای هیاهوی بصری، سکوت و وضوح تبدیل به گران‌بهاترین دارایی یک برند شده است. ۵ اصل اساسی که باید بدانید.</p>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۱ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-2">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">هویت برند و دیزاین معاصر</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">پارادوکس توجه در شبکه‌های اجتماعی معاصر</h2>
+          <p class="content-body">مخاطبان امروزی روزانه بیش از ۵۰۰۰ پیام بصری دریافت می‌کنند. برندهایی که تلاش می‌کنند همه چیز را هم‌زمان فریاد بزنند، کمترین شنیده شدن را دارند. مینیمالیسم یک سبک تزئینی نیست؛ بلکه بالاترین سطح شفافیت در تفکر است.</p>
+          <div class="magazine-callout">«سادگی به معنای کم کردن نیست، بلکه حذف زواید برای برجسته کردن اصل معناست.»</div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۲ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-3">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">هویت برند و دیزاین معاصر</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">۳ رکن بنیادین در مهندسی هویت برند</h2>
+          <p class="content-body" style="margin-bottom:20px;">چگونه ساختار یکپارچه هویت بصری شکل می‌گیرد:</p>
+          <div class="cards-container">
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">اصل اول</span>
+              <div class="card-title">تایپوگرافی مونوکروم و اصیل</div>
+              <div class="card-desc">انتخاب وزن‌های دقیق قلم فارسی متناسب با حس درونی محصول؛ استفاده هوشمندانه از نیم‌فاصله‌ها و فواصل تنفس حروف.</div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">اصل دوم</span>
+              <div class="card-title">سکوت بصری و فضای منفی مثبت</div>
+              <div class="card-desc">فضای خالی صفحه به چشم مخاطب استراحت می‌دهد و اجازه می‌دهد پیام کلیدی بدون اصطکاک خوانده شود.</div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">اصل سوم</span>
+              <div class="card-title">سیستم رنگی هایپرکنتراست</div>
+              <div class="card-desc">حداکثر دو یا سه رنگ شاخص؛ یک رنگ زمینه عمیق و یک رنگ شتاب‌دهنده برای متمرکز ساختن نگاه.</div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۳ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-4">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">هویت برند و دیزاین معاصر</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">تفاوت هویت سنتی با سیستم مدرن طبقه</h2>
+          <p class="content-body">برای سنجش بلوغ دیزاین برند خود، این دو رویکرد را مقایسه کنید:</p>
+          <div class="comparison-container">
+            <div class="comparison-row wrong">
+              <div>
+                <div style="font-size:17px; opacity:0.8; margin-bottom:4px;">✕ رویکرد متداول و پر سروصدا</div>
+                <div>طراحی شلوغ، پالت رنگی پراکنده، متن‌های فشرده و فاقد سلسله‌مراتب دیداری که ذهن کاربر را خسته می‌کند.</div>
+              </div>
+            </div>
+            <div class="comparison-row right">
+              <div>
+                <div style="font-size:17px; opacity:0.9; margin-bottom:4px;">✓ رویکرد ساختاریافته استودیو طبقه</div>
+                <div>سیستم دیزاین مقیاس‌پذیر، فونت فارسی اختصاصی، فضاسازی سخاوتمندانه و پیامی که در ۵ ثانیه جذب می‌شود.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۴ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-5">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">هویت برند و دیزاین معاصر</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">چکیده و فرمول عملی (حتماً ذخیره کنید)</h2>
+          <p class="content-body" style="margin-bottom:24px;">برای بازبینی در کمپین‌های بازطراحی برند، این ۴ نکته کلیدی را به خاطر بسپارید:</p>
+          <div class="takeaways-grid">
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۱</div>
+              <div class="takeaway-text">
+                <h4>تک‌پیامی بودن هر اسلاید</h4>
+                <p>هر فریم تنها باید حامل یک ایده شفاف باشد؛ از انباشت اطلاعات پرهیز کنید.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۲</div>
+              <div class="takeaway-text">
+                <h4>رعایت دقیق فواصل امنیتی اینستاگرام</h4>
+                <p>حاشیه بالا ۱۴۰ پیکسل و حاشیه پایین ۱۶۰ پیکسل برای پیشگیری از تداخل با رابط کاربری.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۳</div>
+              <div class="takeaway-text">
+                <h4>جداسازی هوشمند عبارات انگلیسی</h4>
+                <p>ایزوله‌سازی کلمات لاتین برای جلوگیری از به‌هم‌ریختگی نقطه‌گذاری و جهت خوانش.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۴</div>
+              <div class="takeaway-text">
+                <h4>استفاده از تایپ‌فیس‌های بومی استاندارد</h4>
+                <p>به‌کارگیری فونت‌های وزیرمتن با شکل‌گیری صحیح گلیف‌ها و اعداد فارسی اصیل.</p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۵ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-6">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">هویت برند و دیزاین معاصر</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="cta-box">
+            <h2 class="cta-title">آماده بازطراحی زبان بصری برند خود هستید؟</h2>
+            <p class="content-body" style="text-align:center; max-width:700px; margin:0 auto 28px auto;">استودیو خلاقیت طبقه در کنار تیم شماست تا هویتی معاصر، باوقار و فراموش‌نشدنی بسازد. در دایرکت به ما پیام دهید.</p>
+            <div style="display:flex; justify-content:center; gap:12px; margin-bottom:28px;">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">ذخیره برای بعد</span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">ارسال به مدیر بازاریابی</span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">دیدگاه شما چیست؟</span>
+            </div>
+            <div>
+              <div class="cta-action-pill">مشاوره اختصاصی برندسازی ←</div>
+            </div>
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۶ / ۰۶</div>
+      <div class="swipe-indicator"><span>پایان</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+  </main>
+</body>
+</html>

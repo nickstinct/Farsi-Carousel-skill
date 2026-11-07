@@ -1,0 +1,47 @@
+{
+  "id": "arsh-studio",
+  "name_fa": "استودیو معماری و دیزاین فضا عرش",
+  "name_en": "Arsh Architecture",
+  "tagline": "هم‌نشینی نور، ماده و تهیگی در کالبد معماری معاصر",
+  "handle": "@arsh.architecture",
+  "website": "arsh-arch.ir",
+  "logo": {
+    "type": "text",
+    "text": "عَـرش",
+    "subtext": "ARCHITECTURE & INTERIORS"
+  },
+  "colors": {
+    "background": "#f4efe9",
+    "surface": "#e9e3dc",
+    "surface_secondary": "#ded6cd",
+    "text_primary": "#202124",
+    "text_secondary": "#5a5d62",
+    "text_muted": "#85898f",
+    "accent": "#b85333",
+    "accent_text": "#ffffff",
+    "border": "rgba(32, 33, 36, 0.12)",
+    "highlight_glow": "rgba(184, 83, 51, 0.1)"
+  },
+  "typography": {
+    "font_family_primary": "Vazirmatn",
+    "font_family_latin": "Helvetica Neue, Arial, sans-serif",
+    "heading_weight": 700,
+    "body_weight": 400,
+    "numeral_format": "persian",
+    "line_height_multiplier": 1.75
+  },
+  "tone": {
+    "voice": "معمارانه، وزین، ساختاریافته و با توجه ویژه به جزئیات مادی",
+    "reading_speed": "ملایم با تأکید بر تنفس بصری"
+  },
+  "photography_direction": {
+    "lighting": "نور طبیعی آفتاب بعدازظهر، سایه‌های کشیده و کنتراست خطی",
+    "palette": "خاک رس، بتن اکسپوز، چوب بلوط دودی و گچ سفید",
+    "subject": "پرسپکتیوهای باز معماری، دیتیل اتصالات ساختمانی و فضاهای تهی"
+  },
+  "safe_zones": {
+    "top_padding_px": 140,
+    "bottom_padding_px": 160,
+    "side_padding_px": 80
+  }
+}

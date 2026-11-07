@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هنر فرمولاسیون عطر نیش خانه مینا</title>
+  <style>
+/* ==========================================================================
+   Tabaghe Persian Carousel Core CSS
+   Standard 1080x1350 Instagram Portrait (4:5 Ratio)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* User Custom Font Placeholders (Users can drop their fonts into fonts/ and define here) */
+@font-face {
+  font-family: 'CustomBrandFont';
+  src: local('Vazirmatn'), url('../fonts/custom-font.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --slide-width: 1080px;
+  --slide-height: 1350px;
+  --font-persian: 'Vazirmatn', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif;
+  --font-latin: system-ui, -apple-system, sans-serif;
+  --line-height-persian: 1.72;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: #08090a;
+  color: #f3f4f6;
+  font-family: var(--font-persian);
+  direction: rtl;
+  text-align: right;
+  line-height: var(--line-height-persian);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Container for all slides */
+.carousel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* Individual Instagram Portrait Slide (1080x1350) */
+.carousel-slide {
+  position: relative;
+  width: var(--slide-width);
+  height: var(--slide-height);
+  min-width: var(--slide-width);
+  min-height: var(--slide-height);
+  max-width: var(--slide-width);
+  max-height: var(--slide-height);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Slide Content Wrapper with Instagram Safe Margins */
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 130px 80px 140px 80px;
+}
+
+/* Header: Brand Mark & Category Tracker */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-bottom: 24px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtext {
+  font-size: 15px;
+  font-family: var(--font-latin);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.category-kicker {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Main Body Area */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+/* Footer: Handle, Slide Counter, Swipe Indicator */
+.slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-top: 24px;
+  font-size: 19px;
+  color: var(--text-muted, #9ca3af);
+}
+
+.footer-handle {
+  font-family: var(--font-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.footer-counter {
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.swipe-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+
+.swipe-arrow {
+  display: inline-block;
+  transform: rotate(180deg); /* Left-pointing arrow for RTL swipe to next */
+  font-size: 20px;
+}
+
+/* Bidirectional & Latin Text Isolation */
+.latin-isolate {
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+  font-family: var(--font-latin);
+  padding: 0 4px;
+}
+
+/* Persian Emphasis & Quotes */
+.quote-highlight {
+  position: relative;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   Design System: Luxury (سبک لوکس، فاخر و متانت بصری)
+   Ideal for: Fine Jewelry, Haute Couture, Architecture, High-End Real Estate
+   ========================================================================== */
+
+.luxury-theme {
+  --bg-color: #0b0c10;
+  --surface-color: #12141a;
+  --text-main: #f9f9fb;
+  --text-secondary: #c5c6c7;
+  --text-muted: #75787b;
+  --color-accent: #d4af37;
+  --border-color: rgba(212, 175, 55, 0.25);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+}
+
+.luxury-theme .carousel-slide {
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+.luxury-theme .slide-inner {
+  border: 1px solid var(--border-color);
+  margin: 30px;
+  width: calc(100% - 60px);
+  height: calc(100% - 60px);
+  padding: 100px 70px 110px 70px;
+}
+
+.luxury-theme .luxury-crest {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-size: 22px;
+}
+
+.luxury-theme .hook-title {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.5px;
+  text-align: center;
+  color: var(--text-main);
+  margin-bottom: 24px;
+}
+
+.luxury-theme .hook-subtitle {
+  font-size: 23px;
+  line-height: 1.85;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.luxury-theme .divider-ornament {
+  width: 120px;
+  height: 1px;
+  background: var(--color-accent);
+  margin: 36px auto;
+  opacity: 0.7;
+}
+
+.luxury-theme .manifesto-text {
+  font-size: 26px;
+  line-height: 2;
+  color: #e5e7eb;
+  text-align: justify;
+  text-align-last: center;
+}
+
+.luxury-theme .detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.luxury-theme .detail-item {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-color);
+  padding: 28px 32px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.luxury-theme .detail-item .label {
+  font-size: 22px;
+  color: var(--text-secondary);
+}
+
+.luxury-theme .detail-item .value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+  </style>
+</head>
+<body class="luxury-theme">
+  <main class="carousel-container">
+
+        <section class="carousel-slide" id="slide-1">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">M I N A</span>
+        <span class="brand-subtext">تهران · پاریس</span>
+      </div>
+      <div class="category-kicker">روایت دست‌ساز و بویایی</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="magazine-badge bold-tag">مجموعه اختصاصی پاییز ۲۰۲۶</div>
+          <h1 class="hook-title">هنر بویایی نیش: روایتی فراتر از یک <span class="highlight">رایحه گذرا</span></h1>
+          <p class="hook-subtitle">چگونه اسانس‌های کمیاب گیاهی و حافظه تاریخی در شیشه‌های بلورین مینا جاودانه می‌شوند؟</p>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@mina.maison</div>
+      <div class="footer-counter">۰۱ / ۰۵</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-2">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">M I N A</span>
+        <span class="brand-subtext">تهران · پاریس</span>
+      </div>
+      <div class="category-kicker">روایت دست‌ساز و بویایی</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">در ستایش زمان و سکوت در ساخت عطر</h2>
+          <p class="content-body">یک عطر لوکس واقعی در چند ثانیه قضاوت نمی‌شود؛ بلکه لایه‌لایه در امتداد ساعت‌ها بر پوست شما رازگشایی می‌کند. پیوند زعفران قائنات با عود کهنسال کامبوج، دیالوگی میان دو فرهنگ است.</p>
+          <div class="magazine-callout">«عطر آخرین لباسی است که بر تن می‌کنید و نخستین خاطره‌ای است که از شما به یادگار می‌ماند.»</div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@mina.maison</div>
+      <div class="footer-counter">۰۲ / ۰۵</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-3">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">M I N A</span>
+        <span class="brand-subtext">تهران · پاریس</span>
+      </div>
+      <div class="category-kicker">روایت دست‌ساز و بویایی</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">هرم سه‌گانه بویایی در شاهکار نیش</h2>
+          <p class="content-body" style="margin-bottom:20px;">سفر حسی از نت‌های ابتدایی تا عمق ماندگاری:</p>
+          <div class="cards-container">
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">نت آغازین</span>
+              <div class="card-title">ترنج سیسیلی و هل سبز دست‌چین</div>
+              <div class="card-desc">درخشش زودگذر اما مسحورکننده که در ثانیه‌های نخست فضا را آکنده از طراوت می‌کند.</div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">نت میانی</span>
+              <div class="card-title">رز دمشقی ارگانیک و زعفران ناب</div>
+              <div class="card-desc">قلب تپنده عطر با غنای مخملی و هویتی شرقی که تا ۵ ساعت شکوفا می‌ماند.</div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">نت پایه و پایانی</span>
+              <div class="card-title">چوب صندل کهنسال، کهربا و چرم طبیعی</div>
+              <div class="card-desc">امضای ماندگار و جاودان که بیش از ۲۴ ساعت ردی باوقار بر بافت ابریشم بر جای می‌گذارد.</div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@mina.maison</div>
+      <div class="footer-counter">۰۳ / ۰۵</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-4">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">M I N A</span>
+        <span class="brand-subtext">تهران · پاریس</span>
+      </div>
+      <div class="category-kicker">روایت دست‌ساز و بویایی</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">راهنمای ماندگاری رایحه لوکس (ذخیره کنید)</h2>
+          <p class="content-body" style="margin-bottom:24px;">برای بیشترین درخشش عطر در مجالس خاص این نکات را به خاطر بسپارید:</p>
+          <div class="takeaways-grid">
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۱</div>
+              <div class="takeaway-text">
+                <h4>اسپری بر روی نقاط نبض‌دار</h4>
+                <p>مچ دست‌ها، کناره‌های گردن و پشت زانوها به دلیل حرارت بالاتر پوست، عطر را بهتر پراکنده می‌کنند.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۲</div>
+              <div class="takeaway-text">
+                <h4>پرهیز از مالیدن مچ‌ها پس از اسپری</h4>
+                <p>اصطکاک مولکول‌های ظریف نت آغازین را می‌شکند و ساختار بویایی را تخریب می‌نماید.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۳</div>
+              <div class="takeaway-text">
+                <h4>نگهداری در جعبه تاریک و خنک</h4>
+                <p>تابش نور مستقیم آفتاب و نوسان دما ساختار اسانس‌های طبیعی را تغییر می‌دهد.</p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@mina.maison</div>
+      <div class="footer-counter">۰۴ / ۰۵</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-5">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">M I N A</span>
+        <span class="brand-subtext">تهران · پاریس</span>
+      </div>
+      <div class="category-kicker">روایت دست‌ساز و بویایی</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="cta-box">
+            <h2 class="cta-title">تجربه حضور در آتلیه خانه مینا</h2>
+            <p class="content-body" style="text-align:center; max-width:700px; margin:0 auto 28px auto;">برای رزرو نوبت تست اختصاصی رایحه‌ها و سفارشی‌سازی بطری با حکاکی نام، با مشاوران ما در ارتباط باشید.</p>
+            <div style="display:flex; justify-content:center; gap:12px; margin-bottom:28px;">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">ذخیره برای هدیه</span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">اشتراک با همراهان خاص</span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">سفارش شیشه اختصاصی</span>
+            </div>
+            <div>
+              <div class="cta-action-pill">رزرو اختصاصی آتلیه عطر ←</div>
+            </div>
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@mina.maison</div>
+      <div class="footer-counter">۰۵ / ۰۵</div>
+      <div class="swipe-indicator"><span>پایان</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+  </main>
+</body>
+</html>

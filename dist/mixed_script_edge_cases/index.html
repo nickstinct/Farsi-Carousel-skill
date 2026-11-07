@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مجموعه آزمون‌های پیشرفته تایپوگرافی دوزبانه فارسی و لاتین</title>
+  <style>
+/* ==========================================================================
+   Tabaghe Persian Carousel Core CSS
+   Standard 1080x1350 Instagram Portrait (4:5 Ratio)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* User Custom Font Placeholders (Users can drop their fonts into fonts/ and define here) */
+@font-face {
+  font-family: 'CustomBrandFont';
+  src: local('Vazirmatn'), url('../fonts/custom-font.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --slide-width: 1080px;
+  --slide-height: 1350px;
+  --font-persian: 'Vazirmatn', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif;
+  --font-latin: system-ui, -apple-system, sans-serif;
+  --line-height-persian: 1.72;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: #08090a;
+  color: #f3f4f6;
+  font-family: var(--font-persian);
+  direction: rtl;
+  text-align: right;
+  line-height: var(--line-height-persian);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Container for all slides */
+.carousel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* Individual Instagram Portrait Slide (1080x1350) */
+.carousel-slide {
+  position: relative;
+  width: var(--slide-width);
+  height: var(--slide-height);
+  min-width: var(--slide-width);
+  min-height: var(--slide-height);
+  max-width: var(--slide-width);
+  max-height: var(--slide-height);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Slide Content Wrapper with Instagram Safe Margins */
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 130px 80px 140px 80px;
+}
+
+/* Header: Brand Mark & Category Tracker */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-bottom: 24px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtext {
+  font-size: 15px;
+  font-family: var(--font-latin);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.category-kicker {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Main Body Area */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+/* Footer: Handle, Slide Counter, Swipe Indicator */
+.slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-top: 24px;
+  font-size: 19px;
+  color: var(--text-muted, #9ca3af);
+}
+
+.footer-handle {
+  font-family: var(--font-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.footer-counter {
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.swipe-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+
+.swipe-arrow {
+  display: inline-block;
+  transform: rotate(180deg); /* Left-pointing arrow for RTL swipe to next */
+  font-size: 20px;
+}
+
+/* Bidirectional & Latin Text Isolation */
+.latin-isolate {
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+  font-family: var(--font-latin);
+  padding: 0 4px;
+}
+
+/* Persian Emphasis & Quotes */
+.quote-highlight {
+  position: relative;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   Design System: Bold & High-Energy (جسور، پرانرژی و هایپرکانتراست)
+   Ideal for: Viral hooks, Provocative statements, Creator economy, Youth culture
+   ========================================================================== */
+
+.bold-theme {
+  --bg-color: #050505;
+  --surface-color: #121212;
+  --text-main: #ffffff;
+  --text-secondary: #e5e5e5;
+  --color-accent: #e2f952; /* Cyber Neon Lime */
+  --color-danger: #ff3366;
+  --border-color: #27272a;
+}
+
+.bold-theme .carousel-slide {
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+.bold-theme .bold-tag {
+  display: inline-block;
+  background: var(--color-accent);
+  color: #000;
+  font-size: 20px;
+  font-weight: 900;
+  padding: 8px 20px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+  margin-bottom: 28px;
+}
+
+.bold-theme .hook-title {
+  font-size: 78px;
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: -2px;
+  margin-bottom: 30px;
+}
+
+.bold-theme .hook-title mark {
+  background: var(--color-accent);
+  color: #000;
+  padding: 0 12px;
+  display: inline-block;
+  border-radius: 6px;
+}
+
+.bold-theme .punchline-box {
+  background: #18181b;
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  padding: 36px 40px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: #fafafa;
+  margin-top: 24px;
+}
+
+.bold-theme .comparison-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.bold-theme .comparison-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 30px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.bold-theme .comparison-row.wrong {
+  background: rgba(255, 51, 102, 0.12);
+  border: 1px solid rgba(255, 51, 102, 0.35);
+  color: #ff6b8b;
+}
+
+.bold-theme .comparison-row.right {
+  background: rgba(226, 249, 82, 0.12);
+  border: 1px solid rgba(226, 249, 82, 0.4);
+  color: var(--color-accent);
+}
+
+  </style>
+</head>
+<body class="bold-theme">
+  <main class="carousel-container">
+
+        <section class="carousel-slide" id="slide-1">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">آزمون استرس تایپوگرافی و نگارش</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="magazine-badge bold-tag">استرس تست تایپوگرافی ۲۰۲۶</div>
+          <h1 class="hook-title">آیا <mark><bdi class="latin-isolate">Playwright</bdi> & <bdi class="latin-isolate">CSS</bdi></mark> می‌توانند چالش‌های فارسی را حل کنند؟</h1>
+          <p class="hook-subtitle">بررسی رندر دقیق اعداد فارسی (۰۱۲۳۴۵۶۷۸۹)، علامت‌های نگارشی ( «گیومه» ، ؟، ،)، و کلمات انگلیسی بدون چرخش نقطه.</p>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۱ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-2">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">آزمون استرس تایپوگرافی و نگارش</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">چالش ترکیب متن فارسی با کلمات انگلیسی و پرانتز</h2>
+          <p class="content-body">در اغلب ابزارهای گرافیکی سنتی مانند <bdi class="latin-isolate">Canva</bdi> یا <bdi class="latin-isolate">Photoshop</bdi>، وقتی یک عبارت انگلیسی مثل (<bdi class="latin-isolate">Next.js</bdi> v۱۵.۲) در انتهای جمله فارسی قرار می‌گیرد، پرانتز بسته به اشتباه در سمت راست ظاهر می‌شود! اما با ایزوله‌سازی جهت‌دار <bdi class="latin-isolate">bdi</bdi> این باگ به طور کامل ریشه‌کن می‌شود.</p>
+          <div class="magazine-callout">«عبارت انگلیسی مانند (<bdi class="latin-isolate">Tabaghe Design System</bdi>) و عدد +۱۵۰٪ نباید ساختار راست‌به‌چپ جمله را تخریب کنند.»</div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۲ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-3">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">آزمون استرس تایپوگرافی و نگارش</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">۳ آزمون حیاتی در پردازش متون دوزبانه</h2>
+          <p class="content-body" style="margin-bottom:20px;">نمونه‌هایی از چالش‌های نگارشی در زبان فارسی معاصر:</p>
+          <div class="cards-container">
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">تست اول: نیم‌فاصله‌ها</span>
+              <div class="card-title">پیشوندها و پسوندهای ترکیبی</div>
+              <div class="card-desc">عبارت‌هایی مانند: «می‌تواند» ، «نمی‌گذاریم» ، «کتاب‌ها» ، «پیش‌فرض‌ها» و «تصمیم‌گیری‌های فوق‌العاده» باید بدون شکستگی تایپ شوند.</div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">تست دوم: اعداد و درصدها</span>
+              <div class="card-title">تبدیل هوشمند اعداد لاتین به فارسی</div>
+              <div class="card-desc">رشد +۴۵٪ با سرمایه ۱۲،۵۰۰،۰۰۰ تومان و شاخص کارایی ۹۹.۸% در سال ۲۰۲۶ میلادی.</div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">تست سوم: آدرس وب و کدهای دستوری</span>
+              <div class="card-title">حفظ جهت صحیح نام‌های کاربری و لینک‌ها</div>
+              <div class="card-desc">ارتباط از طریق ایمیل <bdi class="latin-isolate">info@tabaghe.agency</bdi> یا اجرای دستور <bdi class="latin-isolate">npx playwright test --headed</bdi> بدون وارونگی.</div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۳ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-4">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">آزمون استرس تایپوگرافی و نگارش</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">مقایسه رندر خام در برابر موتور بهینه‌ساز طبقه</h2>
+          
+          <div class="comparison-container">
+            <div class="comparison-row wrong">
+              <div>
+                <div style="font-size:17px; opacity:0.8; margin-bottom:4px;">✕ رندر متداول بدون ایزوله‌سازی <bdi class="latin-isolate">BDI</bdi></div>
+                <div>نقطه‌گذاری معکوس در جملات مختلط، پرانتز‌های برعکس در کلمات انگلیسی، و جدا شدن ناخواسته حرف 'می ' از فعل.</div>
+              </div>
+            </div>
+            <div class="comparison-row right">
+              <div>
+                <div style="font-size:17px; opacity:0.9; margin-bottom:4px;">✓ موتور پردازش اختصاصی طبقه</div>
+                <div>اعمال خودکار تگ <bdi class="latin-isolate">bdi</bdi>، تنظیم فاصله‌گذاری کلمات، تصحیح خودکار کاف و یای عربی به فارسی، و چینش متقارن.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۴ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-5">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">آزمون استرس تایپوگرافی و نگارش</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">چکیده قواعد تایپوگرافی اصیل (ذخیره کنید)</h2>
+          <p class="content-body" style="margin-bottom:24px;">چک‌لیست نگارش حرفه‌ای برای تمامی طراحان سوشال‌مدیا:</p>
+          <div class="takeaways-grid">
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۱</div>
+              <div class="takeaway-text">
+                <h4>استفاده دائم از گیومه فارسی</h4>
+                <p>به جای کوتیشن انگلیسی «» از گیومه استاندارد «» استفاده شود.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۲</div>
+              <div class="takeaway-text">
+                <h4>علامت سؤال و ویرگول فارسی</h4>
+                <p>جایگزینی دقیق علامت سؤال ؟ و ویرگول ، با نمونه‌های انگلیسی.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">۰۳</div>
+              <div class="takeaway-text">
+                <h4>ایزوله‌سازی عبارات فنی و انگلیسی</h4>
+                <p>پوشش واژه‌های لاتین با کلاس <bdi class="latin-isolate">latin-isolate</bdi> جهت مهار تداخل <bdi class="latin-isolate">BiDi.</bdi></p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۵ / ۰۶</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-6">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">طَـبَـقَـه</span>
+        <span class="brand-subtext">CREATIVE STUDIO</span>
+      </div>
+      <div class="category-kicker">آزمون استرس تایپوگرافی و نگارش</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="cta-box">
+            <h2 class="cta-title">دیزاین با احترام به زبان فارسی</h2>
+            <p class="content-body" style="text-align:center; max-width:700px; margin:0 auto 28px auto;">آژانس خلاقیت طبقه؛ ترکیب دانش مهندسی نرم‌افزار و هنر تایپوگرافی معاصر. پروژه‌های خود را به ما بسپارید.</p>
+            <div style="display:flex; justify-content:center; gap:12px; margin-bottom:28px;">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">تست شده در تمام پلتفرم‌ها</span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">متن باز با لایسنس <bdi class="latin-isolate">MIT</bdi></span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;"><bdi class="latin-isolate">@tabaghe.agency</bdi></span>
+            </div>
+            <div>
+              <div class="cta-action-pill">مشاهده پورتفولیو و سفارش کاروسل ←</div>
+            </div>
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@tabaghe.agency</div>
+      <div class="footer-counter">۰۶ / ۰۶</div>
+      <div class="swipe-indicator"><span>پایان</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+  </main>
+</body>
+</html>

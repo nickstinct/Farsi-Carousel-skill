@@ -1,0 +1,47 @@
+{
+  "id": "mina-boutique",
+  "name_fa": "خانه جواهرات و مد مینا",
+  "name_en": "Mina Maison",
+  "tagline": "اصالت، ظرافت و هنر ساخت اشیای جاودان",
+  "handle": "@mina.maison",
+  "website": "minamaison.com",
+  "logo": {
+    "type": "text",
+    "text": "M I N A",
+    "subtext": "تهران · پاریس"
+  },
+  "colors": {
+    "background": "#0b0c10",
+    "surface": "#12141a",
+    "surface_secondary": "#1a1d24",
+    "text_primary": "#fafafa",
+    "text_secondary": "#c5c6c7",
+    "text_muted": "#75787b",
+    "accent": "#d4af37",
+    "accent_text": "#0b0c10",
+    "border": "rgba(212, 175, 55, 0.2)",
+    "highlight_glow": "rgba(212, 175, 55, 0.12)"
+  },
+  "typography": {
+    "font_family_primary": "Vazirmatn",
+    "font_family_latin": "'Cormorant Garamond', serif",
+    "heading_weight": 600,
+    "body_weight": 300,
+    "numeral_format": "persian",
+    "line_height_multiplier": 1.8
+  },
+  "tone": {
+    "voice": "آرام، باوقار، شاعرانه و انحصاری",
+    "reading_speed": "تأمل‌برانگیز با فاصله‌گذاری کلمات"
+  },
+  "photography_direction": {
+    "lighting": "نور کم‌رمق سینمایی، بازتاب طلایی، هایلایت‌های ظریف",
+    "palette": "مشکی آبنوس، طلای کهنه، کرم ابریشمی",
+    "subject": "جواهرات دست‌ساز، بافت پارچه‌های ارگانیک، خطوط سیال"
+  },
+  "safe_zones": {
+    "top_padding_px": 150,
+    "bottom_padding_px": 170,
+    "side_padding_px": 90
+  }
+}

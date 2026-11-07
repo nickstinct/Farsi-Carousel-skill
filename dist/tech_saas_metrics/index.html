@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>۵ اصل مقیاس‌پذیری نرم‌افزار در سال ۲۰۲۶</title>
+  <style>
+/* ==========================================================================
+   Tabaghe Persian Carousel Core CSS
+   Standard 1080x1350 Instagram Portrait (4:5 Ratio)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* User Custom Font Placeholders (Users can drop their fonts into fonts/ and define here) */
+@font-face {
+  font-family: 'CustomBrandFont';
+  src: local('Vazirmatn'), url('../fonts/custom-font.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --slide-width: 1080px;
+  --slide-height: 1350px;
+  --font-persian: 'Vazirmatn', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif;
+  --font-latin: system-ui, -apple-system, sans-serif;
+  --line-height-persian: 1.72;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: #08090a;
+  color: #f3f4f6;
+  font-family: var(--font-persian);
+  direction: rtl;
+  text-align: right;
+  line-height: var(--line-height-persian);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Container for all slides */
+.carousel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* Individual Instagram Portrait Slide (1080x1350) */
+.carousel-slide {
+  position: relative;
+  width: var(--slide-width);
+  height: var(--slide-height);
+  min-width: var(--slide-width);
+  min-height: var(--slide-height);
+  max-width: var(--slide-width);
+  max-height: var(--slide-height);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Slide Content Wrapper with Instagram Safe Margins */
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 130px 80px 140px 80px;
+}
+
+/* Header: Brand Mark & Category Tracker */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-bottom: 24px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtext {
+  font-size: 15px;
+  font-family: var(--font-latin);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.category-kicker {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Main Body Area */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+/* Footer: Handle, Slide Counter, Swipe Indicator */
+.slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-top: 24px;
+  font-size: 19px;
+  color: var(--text-muted, #9ca3af);
+}
+
+.footer-handle {
+  font-family: var(--font-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.footer-counter {
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.swipe-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+
+.swipe-arrow {
+  display: inline-block;
+  transform: rotate(180deg); /* Left-pointing arrow for RTL swipe to next */
+  font-size: 20px;
+}
+
+/* Bidirectional & Latin Text Isolation */
+.latin-isolate {
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+  font-family: var(--font-latin);
+  padding: 0 4px;
+}
+
+/* Persian Emphasis & Quotes */
+.quote-highlight {
+  position: relative;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   Design System: Educational & Infographic (آموزشی و داده‌محور)
+   Ideal for: Tutorials, Step-by-Step guides, Frameworks, Tech Breakdowns
+   ========================================================================== */
+
+.educational-theme {
+  --bg-color: #0b0f19;
+  --surface-color: #111827;
+  --surface-light: #1f2937;
+  --text-main: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --color-accent: #38bdf8;
+  --color-accent-warm: #f59e0b;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+.educational-theme .carousel-slide {
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+.educational-theme .step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--color-accent);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 19px;
+  margin-bottom: 24px;
+}
+
+.educational-theme .hook-title {
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.35;
+  margin-bottom: 24px;
+}
+
+.educational-theme .cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.educational-theme .info-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.educational-theme .info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--color-accent);
+}
+
+.educational-theme .info-card.warm::before {
+  background: var(--color-accent-warm);
+}
+
+.educational-theme .card-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.educational-theme .card-desc {
+  font-size: 20px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Key Highlight Box */
+.educational-theme .highlight-box {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(17, 24, 39, 0.8));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin-top: 24px;
+}
+
+.educational-theme .highlight-box-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.educational-theme .highlight-box-body {
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+  </style>
+</head>
+<body class="educational-theme">
+  <main class="carousel-container">
+
+        <section class="carousel-slide" id="slide-1">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">PULSE.AI</span>
+        <span class="brand-subtext">پلتفرم ابری</span>
+      </div>
+      <div class="category-kicker">معماری نرم‌افزار و زیرساخت ابری</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="magazine-badge bold-tag">مهندسی سیستم‌های توزیع‌شده</div>
+          <h1 class="hook-title">چگونه معماری <span class="highlight"><bdi class="latin-isolate">Cloud Native</bdi></span> خود را مقیاس‌پذیر کنیم؟</h1>
+          <p class="hook-subtitle">راهنمای عملی مهندسی نرم‌افزار و بهینه‌سازی زیرساخت ابری برای تحمل ترافیک‌های میلیونی.</p>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@pulse.ai.dev</div>
+      <div class="footer-counter">01 / 05</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-2">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">PULSE.AI</span>
+        <span class="brand-subtext">پلتفرم ابری</span>
+      </div>
+      <div class="category-kicker">معماری نرم‌افزار و زیرساخت ابری</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">چالش تأخیر و مدیریت ترافیک‌های ناگهانی</h2>
+          <p class="content-body">در سرویس‌های بزرگ <bdi class="latin-isolate">B2B</bdi> و <bdi class="latin-isolate">SaaS</bdi> مدرن، حتی <bdi class="latin-isolate">50ms</bdi> افزایش <bdi class="latin-isolate">Latency</bdi> می‌تواند منجر به افت <bdi class="latin-isolate">30</bdi> درصدی نرخ تبدیل شود. حل این چالش نیاز به تفکر در لایه زیرساخت دارد نه فقط کدنویسی سریع.</p>
+          <div class="magazine-callout">«مقیاس‌پذیری یک قابلیت ثانویه نیست؛ یک تصمیم بنیادین در معماری اولیه نرم‌افزار است.»</div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@pulse.ai.dev</div>
+      <div class="footer-counter">02 / 05</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-3">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">PULSE.AI</span>
+        <span class="brand-subtext">پلتفرم ابری</span>
+      </div>
+      <div class="category-kicker">معماری نرم‌افزار و زیرساخت ابری</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">3 راهکار حیاتی برای پایداری سرویس</h2>
+          <p class="content-body" style="margin-bottom:20px;">پیاده‌سازی این الگوها تاب‌آوری کلاستر شما را تضمین می‌کند:</p>
+          <div class="cards-container">
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">معماری <bdi class="latin-isolate">Microservices</bdi></span>
+              <div class="card-title">جداسازی پایگاه داده‌ها و رویدادمحوری</div>
+              <div class="card-desc">استفاده از سیستم پیام‌رسان <bdi class="latin-isolate">Kafka</bdi> و <bdi class="latin-isolate">RabbitMQ</bdi> جهت جلوگیری از وابستگی مستقیم و بن‌بست دیتابیس.</div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">استراتژی <bdi class="latin-isolate">Caching</bdi> چندلایه</span>
+              <div class="card-title">به‌کارگیری کش حافظه <bdi class="latin-isolate">Redis</bdi> و <bdi class="latin-isolate">Edge CDN</bdi></div>
+              <div class="card-desc">کاهش بار کوئری‌های تکراری تا <bdi class="latin-isolate">85</bdi> درصد و پاسخ‌دهی به درخواست‌ها در کمتر از <bdi class="latin-isolate">10ms.</bdi></div>
+            </div>
+            
+            <div class="info-card">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:14px; margin-bottom:8px;">رصد مداوم پایش و <bdi class="latin-isolate">Observability</bdi></span>
+              <div class="card-title">یکپارچه‌سازی <bdi class="latin-isolate">Prometheus</bdi> و <bdi class="latin-isolate">Grafana</bdi></div>
+              <div class="card-desc">پایش بلادرنگ نرخ خطای <bdi class="latin-isolate">HTTP 5xx</bdi> و تشخیص خودکار گلوگاه‌های شبکه قبل از قطعی گسترده.</div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@pulse.ai.dev</div>
+      <div class="footer-counter">03 / 05</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-4">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">PULSE.AI</span>
+        <span class="brand-subtext">پلتفرم ابری</span>
+      </div>
+      <div class="category-kicker">معماری نرم‌افزار و زیرساخت ابری</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <h2 class="content-lead">چک‌لیست دپلوی بدون قطعی (ذخیره کنید)</h2>
+          <p class="content-body" style="margin-bottom:24px;">قبل از هر انتشار در محیط <bdi class="latin-isolate">Production</bdi> این 4 مورد را ارزیابی کنید:</p>
+          <div class="takeaways-grid">
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">01</div>
+              <div class="takeaway-text">
+                <h4>تست بار و شبیه‌سازی پیک ترافیک</h4>
+                <p>اجرای <bdi class="latin-isolate">Stress Test</bdi> تا حداقل 3 برابر ظرفیت اسمی سیستم.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">02</div>
+              <div class="takeaway-text">
+                <h4>استراتژی <bdi class="latin-isolate">Blue-Green</bdi> یا <bdi class="latin-isolate">Canary Release</bdi></h4>
+                <p>انتشار تدریجی نسخه جدید برای 5٪ از کاربران و رصد لاگ‌ها.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">03</div>
+              <div class="takeaway-text">
+                <h4>پشتیبان‌گیری خودکار دیتابیس با قابلیت بازگشت آنی</h4>
+                <p>تست سناریوی <bdi class="latin-isolate">Rollback</bdi> کمتر از 3 دقیقه در شرایط بحرانی.</p>
+              </div>
+            </div>
+            
+            <div class="takeaway-item">
+              <div class="takeaway-number">04</div>
+              <div class="takeaway-text">
+                <h4>تنظیم صحیح <bdi class="latin-isolate">Health Checks</bdi> در کانتینرها</h4>
+                <p>تعریف دقیق <bdi class="latin-isolate">Liveness</bdi> و <bdi class="latin-isolate">Readiness Probes</bdi> برای پیشگیری از ارسال ترافیک به پادهای خراب.</p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@pulse.ai.dev</div>
+      <div class="footer-counter">04 / 05</div>
+      <div class="swipe-indicator"><span>ورق بزنید</span> <span class="swipe-arrow">←</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+        <section class="carousel-slide" id="slide-5">
+          <div class="slide-inner">
+            
+    <div class="slide-header">
+      <div class="brand-badge">
+        <span class="brand-logo-text">PULSE.AI</span>
+        <span class="brand-subtext">پلتفرم ابری</span>
+      </div>
+      <div class="category-kicker">معماری نرم‌افزار و زیرساخت ابری</div>
+    </div>
+    
+            
+        <div class="slide-body">
+          <div class="cta-box">
+            <h2 class="cta-title">همراه با پلتفرم ابری پالس</h2>
+            <p class="content-body" style="text-align:center; max-width:700px; margin:0 auto 28px auto;">زیرساخت هوش مصنوعی پالس آماده استقرار سرویس‌های حساس شما با گارانتی <bdi class="latin-isolate">SLA 99.99</bdi>% است.</p>
+            <div style="display:flex; justify-content:center; gap:12px; margin-bottom:28px;">
+              <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">ذخیره آموزش</span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">ارسال به تیم <bdi class="latin-isolate">DevOps</bdi></span> <span class="tag-pill" style="background:rgba(255,255,255,0.08); font-size:16px;">دریافت کانسپت فنی</span>
+            </div>
+            <div>
+              <div class="cta-action-pill">مشاهده مستندات فنی و <bdi class="latin-isolate">API</bdi> ←</div>
+            </div>
+          </div>
+        </div>
+        
+            
+    <div class="slide-footer">
+      <div class="footer-handle">@pulse.ai.dev</div>
+      <div class="footer-counter">05 / 05</div>
+      <div class="swipe-indicator"><span>پایان</span></div>
+    </div>
+    
+          </div>
+        </section>
+        
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "id": "tabaghe",
+  "name_fa": "استودیو خلاقیت طبقه",
+  "name_en": "Tabaghe Creative Agency",
+  "tagline": "طراحی سیستم‌های برندسازی و روایت بصری معاصر",
+  "handle": "@tabaghe.agency",
+  "website": "tabaghe.agency",
+  "logo": {
+    "type": "text",
+    "text": "طَـبَـقَـه",
+    "subtext": "CREATIVE STUDIO"
+  },
+  "colors": {
+    "background": "#0e0f12",
+    "surface": "#17191e",
+    "surface_secondary": "#22252c",
+    "text_primary": "#f3f4f6",
+    "text_secondary": "#9ca3af",
+    "text_muted": "#6b7280",
+    "accent": "#ccff00",
+    "accent_text": "#0e0f12",
+    "border": "rgba(255, 255, 255, 0.08)",
+    "highlight_glow": "rgba(204, 255, 0, 0.15)"
+  },
+  "typography": {
+    "font_family_primary": "Vazirmatn",
+    "font_family_latin": "system-ui, -apple-system, 'SF Pro Display'",
+    "heading_weight": 800,
+    "body_weight": 400,
+    "numeral_format": "persian",
+    "line_height_multiplier": 1.7
+  },
+  "tone": {
+    "voice": "تحلیلی، الهام‌بخش، پیشرو و شفاف",
+    "reading_speed": "سریع و عمیق، تمرکز بر مفاهیم بنیادین دیزاین"
+  },
+  "photography_direction": {
+    "lighting": "نورپردازی جهت‌دار با کنتراست ملایم و سایه‌های نرم",
+    "palette": "تونالیته‌های مونوکروم با نقاط تمرکز شارپ و بافت طبیعی",
+    "subject": "معماری مدرن، مجسمه‌سازی، دیزاین اشیاء و فرم‌های مینیمال"
+  },
+  "safe_zones": {
+    "top_padding_px": 140,
+    "bottom_padding_px": 160,
+    "side_padding_px": 80
+  }
+}

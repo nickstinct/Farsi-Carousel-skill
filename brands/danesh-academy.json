@@ -1,0 +1,47 @@
+{
+  "id": "danesh-academy",
+  "name_fa": "آکادمی تحول مهارت‌های دیجیتال دانش",
+  "name_en": "Danesh Tech Academy",
+  "tagline": "آموزش گام‌به‌گام و داده‌محور برای ساخت محصولات ماندگار",
+  "handle": "@danesh.academy.fa",
+  "website": "danesh.academy",
+  "logo": {
+    "type": "text",
+    "text": "دانـش",
+    "subtext": "DIGITAL ACADEMY"
+  },
+  "colors": {
+    "background": "#ffffff",
+    "surface": "#f8fafc",
+    "surface_secondary": "#f1f5f9",
+    "text_primary": "#0f172a",
+    "text_secondary": "#475569",
+    "text_muted": "#64748b",
+    "accent": "#f97316",
+    "accent_text": "#ffffff",
+    "border": "#e2e8f0",
+    "highlight_glow": "rgba(249, 115, 22, 0.12)"
+  },
+  "typography": {
+    "font_family_primary": "Vazirmatn",
+    "font_family_latin": "'Inter', system-ui, sans-serif",
+    "heading_weight": 800,
+    "body_weight": 400,
+    "numeral_format": "persian",
+    "line_height_multiplier": 1.7
+  },
+  "tone": {
+    "voice": "آموزنده، شفاف، گام‌به‌گام و عمل‌گرایانه",
+    "reading_speed": "تسهیل‌کننده با کارت‌ها و نکات برجسته"
+  },
+  "photography_direction": {
+    "lighting": "روشن، شارپ، استودیویی و بی‌پیرایه",
+    "palette": "آبی اقیانوسی، نارنجی پرانرژی، سفید و طوسی متالیک",
+    "subject": "کارگاه‌های تعاملی، نمودارهای جریان داده، فریم‌های آموزشی"
+  },
+  "safe_zones": {
+    "top_padding_px": 140,
+    "bottom_padding_px": 150,
+    "side_padding_px": 75
+  }
+}

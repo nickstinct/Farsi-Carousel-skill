@@ -1,0 +1,47 @@
+{
+  "id": "pulse-tech",
+  "name_fa": "زیرساخت هوش مصنوعی پالس",
+  "name_en": "Pulse AI Tech",
+  "tagline": "شتاب‌دهی تصمیم‌گیری هوشمند برای محصولات مقیاس‌پذیر",
+  "handle": "@pulse.ai.dev",
+  "website": "pulse-ai.dev",
+  "logo": {
+    "type": "text",
+    "text": "PULSE.AI",
+    "subtext": "پلتفرم ابری"
+  },
+  "colors": {
+    "background": "#070c18",
+    "surface": "#0d162a",
+    "surface_secondary": "#15223f",
+    "text_primary": "#f8fafc",
+    "text_secondary": "#94a3b8",
+    "text_muted": "#64748b",
+    "accent": "#00f2fe",
+    "accent_text": "#070c18",
+    "border": "rgba(0, 242, 254, 0.18)",
+    "highlight_glow": "rgba(0, 242, 254, 0.15)"
+  },
+  "typography": {
+    "font_family_primary": "Vazirmatn",
+    "font_family_latin": "'JetBrains Mono', 'Fira Code', monospace",
+    "heading_weight": 800,
+    "body_weight": 400,
+    "numeral_format": "latin",
+    "line_height_multiplier": 1.65
+  },
+  "tone": {
+    "voice": "دقیق، داده‌محور، مهندسی‌شده و صریح",
+    "reading_speed": "مستقیم و کاربردی، بدون حشو و اضافه‌گویی"
+  },
+  "photography_direction": {
+    "lighting": "سرد، هایلایت‌های نئونی، خطوط لیزری و عمق میدان بالا",
+    "palette": "سورمه‌ای تیره، آبی کبالت، سیان نئونی و سفید یخی",
+    "subject": "نمودارهای سه‌بعدی داده، رابط کاربری مینیمال، شماتیک شبکه‌ای"
+  },
+  "safe_zones": {
+    "top_padding_px": 140,
+    "bottom_padding_px": 150,
+    "side_padding_px": 80
+  }
+}

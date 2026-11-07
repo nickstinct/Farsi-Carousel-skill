@@ -1,0 +1,47 @@
+{
+  "id": "barista-roasters",
+  "name_fa": "برشته‌کاری تخصصی قهوه باریستا",
+  "name_en": "Barista Specialty Roasters",
+  "tagline": "کاوش در خاستگاه دانه‌ها و هنر دم‌آوری دقیق",
+  "handle": "@barista.roasters",
+  "website": "baristaroasters.ir",
+  "logo": {
+    "type": "text",
+    "text": "بـاریـسـتـا",
+    "subtext": "SPECIALTY COFFEE"
+  },
+  "colors": {
+    "background": "#1a1412",
+    "surface": "#261d1a",
+    "surface_secondary": "#362a26",
+    "text_primary": "#f5ede4",
+    "text_secondary": "#d4c5b9",
+    "text_muted": "#8f8278",
+    "accent": "#d97736",
+    "accent_text": "#1a1412",
+    "border": "rgba(217, 119, 54, 0.22)",
+    "highlight_glow": "rgba(217, 119, 54, 0.15)"
+  },
+  "typography": {
+    "font_family_primary": "Vazirmatn",
+    "font_family_latin": "'Space Grotesk', sans-serif",
+    "heading_weight": 700,
+    "body_weight": 400,
+    "numeral_format": "persian",
+    "line_height_multiplier": 1.7
+  },
+  "tone": {
+    "voice": "صمیمی، تخصصی، حسی و تجربه‌محور",
+    "reading_speed": "گرم و دعوت‌کننده"
+  },
+  "photography_direction": {
+    "lighting": "نور گرم بار با سایه‌های عمیق قهوه‌ای و بخار اسپرسو",
+    "palette": "شکلاتی تیره، کهربایی، کرم کاراملی، برنز مات",
+    "subject": "دانه‌های برشته، فنجان سرامیکی دست‌ساز، فرآیند دم‌آوری دمی"
+  },
+  "safe_zones": {
+    "top_padding_px": 140,
+    "bottom_padding_px": 160,
+    "side_padding_px": 80
+  }
+}
