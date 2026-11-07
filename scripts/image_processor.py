@@ -1,22 +1,38 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tabaghe Image Processor & Background Remover
--------------------------------------------
-Acts like a professional graphics designer:
-1. Strips backgrounds from product and object photos, producing clean transparent PNGs.
-2. Trims extra whitespace and balances padding.
-3. Automatically applies subtle edge feathering and generates soft drop shadows.
+Tabaghe Image Processor & AI Background Remover
+-----------------------------------------------
+Uses AI U-2-Net semantic segmentation (rembg) to accurately remove backgrounds
+from products and objects without deleting interior highlights, white powder, or labels.
 """
 
 import os
 import sys
 import subprocess
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image
+
+PYTHON_CANDIDATES = [
+    "/home/nick/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    sys.executable
+]
 
 
-def remove_background(input_path: str, output_path: str = None, fuzz_percent: int = 14) -> str:
+def find_rembg_python():
+    for p in PYTHON_CANDIDATES:
+        if os.path.exists(p):
+            # Check if rembg is importable
+            try:
+                res = subprocess.run([p, "-c", "import rembg"], capture_output=True)
+                if res.returncode == 0:
+                    return p
+            except Exception:
+                continue
+    return sys.executable
+
+
+def remove_background(input_path: str, output_path: str = None) -> str:
     in_file = Path(input_path)
     if not in_file.exists():
         raise FileNotFoundError(f"Input image not found: {input_path}")
@@ -28,50 +44,43 @@ def remove_background(input_path: str, output_path: str = None, fuzz_percent: in
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Use ImageMagick magick command
-    cmd = [
-        "magick",
-        str(in_file),
-        "-fuzz", f"{fuzz_percent}%",
-        "-transparent", "white",
-        "-trim",
-        "+repage",
-        str(output_path)
-    ]
+    rembg_py = find_rembg_python()
+    script = f"""
+from rembg import remove, new_session
+from PIL import Image
 
+session = new_session('u2netp')
+img = Image.open(r'{in_file}')
+out = remove(img, session=session)
+alpha = out.split()[-1]
+bbox = alpha.getbbox()
+if bbox:
+    out = out.crop(bbox)
+out.save(r'{output_path}')
+print('OK')
+"""
     try:
-        subprocess.run(cmd, check=True, capture_output=True)
-        print(f"✓ پس‌زمینه با موفقیت حذف شد: {output_path}")
+        proc = subprocess.run([rembg_py, "-c", script], check=True, capture_output=True, text=True)
+        print(f"✓ پس‌زمینه با هوش مصنوعی (U-2-Net) با موفقیت و بدون آسیب به محتوای محصول حذف شد: {output_path}")
         return str(output_path)
     except Exception as e:
-        print(f"[خطا در حذف پس‌زمینه]: {e}", file=sys.stderr)
-        # Fallback using PIL
-        return remove_background_pil(input_path, str(output_path))
-
-
-def remove_background_pil(input_path: str, output_path: str, tolerance: int = 30) -> str:
-    """Fallback background removal using PIL thresholding."""
-    img = Image.open(input_path).convert("RGBA")
-    datas = img.getdata()
-
-    new_data = []
-    # Sample corner pixel as background color
-    bg_sample = datas[0][:3]
-
-    for item in datas:
-        # Check distance from bg_sample or near pure white
-        diff = sum(abs(item[i] - bg_sample[i]) for i in range(3))
-        is_near_white = item[0] > 240 and item[1] > 240 and item[2] > 240
-
-        if diff < tolerance or is_near_white:
-            new_data.append((255, 255, 255, 0))
-        else:
-            new_data.append(item)
-
-    img.putdata(new_data)
-    img.save(output_path, "PNG")
-    print(f"✓ پس‌زمینه با موتور PIL حذف شد: {output_path}")
-    return output_path
+        print(f"[خطا در حذف پس‌زمینه با هوش مصنوعی]: {e}", file=sys.stderr)
+        # Fallback to ImageMagick boundary floodfill
+        cmd = [
+            "magick",
+            str(in_file),
+            "-bordercolor", "white",
+            "-border", "1",
+            "-fuzz", "6%",
+            "-fill", "none",
+            "-draw", "color 0,0 floodfill",
+            "-shave", "1x1",
+            "-trim",
+            "+repage",
+            str(output_path)
+        ]
+        subprocess.run(cmd, check=True, capture_output=True)
+        return str(output_path)
 
 
 def extract_dominant_palette(image_path: str, num_colors: int = 5):
