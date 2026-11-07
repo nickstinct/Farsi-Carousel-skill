@@ -38,10 +38,28 @@ def load_brand(brand_id: str) -> Dict[str, Any]:
 
 def build_slide_header(brand: Dict[str, Any], kicker: str, numeral_mode: str) -> str:
     logo_cfg = brand.get("logo", {})
+    logo_type = logo_cfg.get("type", "text")
+    kicker_formatted = process_persian_content(kicker, numeral_mode=numeral_mode, isolate_latin=True)
+
+    if logo_type == "image":
+        img_src = logo_cfg.get("image_path", "")
+        brand_name_fa = brand.get("name_fa", "حقیقت بیوتی")
+        subtext = logo_cfg.get("subtext", "BEAUTY SHOP")
+        return f"""
+    <div class="slide-header">
+      <div class="brand-badge" style="gap: 16px;">
+        <img src="{img_src}" alt="{brand_name_fa}" class="brand-logo-img" style="width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border-color, rgba(255,255,255,0.2)); box-shadow: 0 4px 12px rgba(0,0,0,0.25);" />
+        <div>
+          <span class="brand-logo-text" style="display:block; font-size:22px; line-height: 1.2;">{brand_name_fa}</span>
+          <span class="brand-subtext" style="font-size:13px; opacity:0.75; letter-spacing: 1.5px;">{subtext}</span>
+        </div>
+      </div>
+      <div class="category-kicker">{kicker_formatted}</div>
+    </div>
+    """
+
     logo_text = logo_cfg.get("text", brand.get("name_fa", "طَـبَـقَـه"))
     subtext = logo_cfg.get("subtext", "STUDIO")
-
-    kicker_formatted = process_persian_content(kicker, numeral_mode=numeral_mode, isolate_latin=True)
 
     return f"""
     <div class="slide-header">

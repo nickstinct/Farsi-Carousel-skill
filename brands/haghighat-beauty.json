@@ -1,0 +1,47 @@
+{
+  "id": "haghighat-beauty",
+  "name_fa": "فروشگاه حقیقت بیوتی",
+  "name_en": "Haghighat Beauty Shop",
+  "tagline": "مرجع تخصصی لوازم آرایشی و بهداشتی اورجینال",
+  "handle": "@haghighat_beauty",
+  "website": "haghighatbeauty.ir",
+  "logo": {
+    "type": "image",
+    "image_path": "../../brands/assets/haghighat/logo_terracotta.jpg",
+    "subtext": "HAGHIGHAT BEAUTY"
+  },
+  "colors": {
+    "background": "#140f11",
+    "surface": "#20171a",
+    "surface_secondary": "#2d2025",
+    "text_primary": "#faf5f0",
+    "text_secondary": "#d6c7c2",
+    "text_muted": "#8f7c76",
+    "accent": "#d97757",
+    "accent_text": "#140f11",
+    "border": "rgba(217, 119, 87, 0.28)",
+    "highlight_glow": "rgba(217, 119, 87, 0.16)"
+  },
+  "typography": {
+    "font_family_primary": "Vazirmatn",
+    "font_family_latin": "'Cormorant Garamond', 'Playfair Display', serif",
+    "heading_weight": 800,
+    "body_weight": 400,
+    "numeral_format": "persian",
+    "line_height_multiplier": 1.75
+  },
+  "tone": {
+    "voice": "لوکس، صمیمی، تخصصی و اعتمادساز در حوزه زیبایی",
+    "reading_speed": "ملایم، ترغیب‌کننده و همراه با راهنمایی کاربردی"
+  },
+  "photography_direction": {
+    "lighting": "نور گرم بیوتی با بازتاب‌های ابریشمی و انعکاس بافت پودر",
+    "palette": "رزگلد، کرم کاراملی، تراکوتا و مشکی نود مخملی",
+    "subject": "پکیجینگ پودر فیکس شیگلم، تست بافت پودر روی پوست، پاف مثلثی"
+  },
+  "safe_zones": {
+    "top_padding_px": 140,
+    "bottom_padding_px": 160,
+    "side_padding_px": 80
+  }
+}

@@ -56,13 +56,15 @@ def audit_text_typography(html_content: str) -> List[Dict[str, Any]]:
             "message": f"احتمال عدم رعایت نیم‌فاصله در پیشوند 'می': {', '.join(examples)}"
         })
 
-    # 3. Straight quote leak in Persian text
-    straight_quotes = re.findall(r'["“]([\u0600-\u06FF\s]+)["”]', html_content)
+    # 3. Straight quote leak in visible Persian text (excluding HTML tags and attributes)
+    # Strip HTML tags first
+    clean_text = re.sub(r'<[^>]+>', ' ', html_content)
+    straight_quotes = re.findall(r'["“]([\u0600-\u06FF\s]+)["”]', clean_text)
     if straight_quotes:
         issues.append({
             "type": "PUNCTUATION_STYLE",
             "severity": "INFO",
-            "message": f"تعداد {len(straight_quotes)} نقل‌قول انگلیسی به جای گیومه فارسی (« ») یافت شد."
+            "message": f"تعداد {len(straight_quotes)} نقل‌قول انگلیسی به جای گیومه فارسی (« ») در متن اسلایدها یافت شد."
         })
 
     return issues
