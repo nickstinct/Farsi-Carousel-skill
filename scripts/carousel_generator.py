@@ -107,7 +107,9 @@ def render_slide_body(slide_data: Dict[str, Any], numeral_mode: str) -> str:
         title = fmt(slide_data.get("title", ""))
         subtitle = fmt(slide_data.get("subtitle", ""))
         img = slide_data.get("image")
-        img_html = f'<div class="product-hero-container"><div class="product-hero-frame"><img src="{img}" alt="{title}" /></div></div>' if img else ""
+        is_trans = ("transparent" in str(img).lower()) or slide_data.get("transparent", False)
+        frame_cls = "product-hero-frame transparent-mode" if is_trans else "product-hero-frame"
+        img_html = f'<div class="product-hero-container"><div class="{frame_cls}"><img src="{img}" alt="{title}" /></div></div>' if img else ""
         return f"""
         <div class="slide-body">
           {badge_html}
@@ -124,7 +126,9 @@ def render_slide_body(slide_data: Dict[str, Any], numeral_mode: str) -> str:
         callout = slide_data.get("callout")
         callout_html = f'<div class="magazine-callout">{fmt(callout)}</div>' if callout else ""
         img = slide_data.get("image")
-        img_html = f'<div class="product-hero-container" style="margin:16px 0;"><div class="product-hero-frame" style="height:360px;"><img src="{img}" alt="{title or lead}" /></div></div>' if img else ""
+        is_trans = ("transparent" in str(img).lower()) or slide_data.get("transparent", False)
+        frame_cls = "product-hero-frame transparent-mode" if is_trans else "product-hero-frame"
+        img_html = f'<div class="product-hero-container" style="margin:16px 0;"><div class="{frame_cls}" style="height:380px;"><img src="{img}" alt="{title or lead}" /></div></div>' if img else ""
 
         return f"""
         <div class="slide-body">
@@ -146,7 +150,9 @@ def render_slide_body(slide_data: Dict[str, Any], numeral_mode: str) -> str:
             p_desc = fmt(p.get("desc", ""))
             p_tag = fmt(p.get("badge", ""))
             b_tag = f'<span class="beauty-tag" style="font-size:18px; padding:4px 16px; margin-bottom:8px;">{p_tag}</span>' if p_tag else ""
-            img_tag = f'<img src="{p_img}" class="product-split-img" alt="{p_title}" />' if p_img else ""
+            is_p_trans = ("transparent" in str(p_img).lower()) or p.get("transparent", False)
+            img_cls = "product-split-img transparent-mode" if is_p_trans else "product-split-img"
+            img_tag = f'<img src="{p_img}" class="{img_cls}" alt="{p_title}" />' if p_img else ""
             prod_html += f"""
             <div class="product-split-card">
               {img_tag}

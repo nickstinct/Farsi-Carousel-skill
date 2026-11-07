@@ -10,14 +10,14 @@
       "badge": "راهنمای بیوتی ۲۰۲۶",
       "title": "کدام پودر فیکس <span class=\"highlight\">شیگلم</span> برای توئه؟",
       "subtitle": "تفاوت پودر دو طبقه اینستا ردی و ترفند فیکس آرایش بدون کیکی شدن.",
-      "image": "../../brands/assets/haghighat/products/sheglam_duo_main.jpg"
+      "image": "../../brands/assets/haghighat/products/sheglam_duo_main_transparent.png"
     },
     {
       "type": "context",
       "lead": "معجزه پودر فیکس دو طبقه (Insta-Ready)",
       "body": "چرا این محصول ترند اول تیک‌تاک شد؟ چون دو نیاز اساسی میکاپ را در یک پکیج شیک حل کرده است:",
       "callout": "«طبقه بالا: پودر فشرده آبرسان برای زیر چشم\nطبقه پایین: پودر شل مات‌کننده ۱۲ ساعته کل صورت»",
-      "image": "../../brands/assets/haghighat/products/sheglam_duo_main.jpg"
+      "image": "../../brands/assets/haghighat/products/sheglam_duo_main_transparent.png"
     },
     {
       "type": "product_split",
@@ -28,13 +28,13 @@
           "badge": "رنگ صورتی (Bubblegum Pink)",
           "title": "روشن‌کننده تیرگی‌های زیر چشم",
           "desc": "با تناژ صورتی ملایم، هاله تیره زیر چشم را خنثی کرده و چهره را جوان و شاداب نشان می‌دهد.",
-          "image": "../../brands/assets/haghighat/products/sheglam_bubblegum_pink.jpg"
+          "image": "../../brands/assets/haghighat/products/sheglam_pink_transparent.png"
         },
         {
           "badge": "رنگ شفاف (Translucent)",
           "title": "مات‌کننده بی‌رنگ برای انواع پوست",
           "desc": "بدون تغییر رنگ کرم‌پودر؛ منافذ را کاملاً بلور کرده و چربی صورت را تا شب کنترل می‌کند.",
-          "image": "../../brands/assets/haghighat/products/sheglam_translucent.jpg"
+          "image": "../../brands/assets/haghighat/products/sheglam_translucent_transparent.png"
         }
       ]
     },

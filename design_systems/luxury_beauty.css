@@ -127,6 +127,34 @@
   display: block;
 }
 
+/* Designer Cutout Floating Product (Transparent PNG Mode) */
+.luxury_beauty-theme .product-hero-frame.transparent-mode {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.luxury_beauty-theme .product-hero-frame.transparent-mode img {
+  width: auto;
+  height: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 50px rgba(232, 141, 113, 0.45));
+  transform: scale(1.05);
+}
+
+.luxury_beauty-theme .product-split-img.transparent-mode {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 30px rgba(232, 141, 113, 0.35));
+}
+
 /* Section Title & Leads */
 .luxury_beauty-theme .content-lead {
   font-size: 46px;
