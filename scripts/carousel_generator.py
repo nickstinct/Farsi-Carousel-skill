@@ -103,14 +103,17 @@ def render_slide_body(slide_data: Dict[str, Any], numeral_mode: str) -> str:
 
     if stype == "hook":
         badge = slide_data.get("badge")
-        badge_html = f'<div class="magazine-badge bold-tag">{fmt(badge)}</div>' if badge else ""
+        badge_html = f'<div class="magazine-badge bold-tag beauty-tag">{fmt(badge)}</div>' if badge else ""
         title = fmt(slide_data.get("title", ""))
         subtitle = fmt(slide_data.get("subtitle", ""))
+        img = slide_data.get("image")
+        img_html = f'<div class="product-hero-container"><div class="product-hero-frame"><img src="{img}" alt="{title}" /></div></div>' if img else ""
         return f"""
         <div class="slide-body">
           {badge_html}
           <h1 class="hook-title">{title}</h1>
           <p class="hook-subtitle">{subtitle}</p>
+          {img_html}
         </div>
         """
 
@@ -120,12 +123,48 @@ def render_slide_body(slide_data: Dict[str, Any], numeral_mode: str) -> str:
         body = fmt(slide_data.get("body", ""))
         callout = slide_data.get("callout")
         callout_html = f'<div class="magazine-callout">{fmt(callout)}</div>' if callout else ""
+        img = slide_data.get("image")
+        img_html = f'<div class="product-hero-container" style="margin:16px 0;"><div class="product-hero-frame" style="height:360px;"><img src="{img}" alt="{title or lead}" /></div></div>' if img else ""
 
         return f"""
         <div class="slide-body">
           <h2 class="content-lead">{title or lead}</h2>
           <p class="content-body">{body}</p>
+          {img_html}
           {callout_html}
+        </div>
+        """
+
+    elif stype in ("product_split", "product_showcase"):
+        title = fmt(slide_data.get("title", ""))
+        lead = fmt(slide_data.get("lead", ""))
+        products = slide_data.get("products", [])
+        prod_html = ""
+        for p in products:
+            p_img = p.get("image", "")
+            p_title = fmt(p.get("title", ""))
+            p_desc = fmt(p.get("desc", ""))
+            p_tag = fmt(p.get("badge", ""))
+            b_tag = f'<span class="beauty-tag" style="font-size:18px; padding:4px 16px; margin-bottom:8px;">{p_tag}</span>' if p_tag else ""
+            img_tag = f'<img src="{p_img}" class="product-split-img" alt="{p_title}" />' if p_img else ""
+            prod_html += f"""
+            <div class="product-split-card">
+              {img_tag}
+              <div class="product-split-info">
+                {b_tag}
+                <h4>{p_title}</h4>
+                <p>{p_desc}</p>
+              </div>
+            </div>
+            """
+
+        return f"""
+        <div class="slide-body">
+          <h2 class="content-lead">{title}</h2>
+          {f'<p class="content-body" style="margin-bottom:18px;">{lead}</p>' if lead else ''}
+          <div>
+            {prod_html}
+          </div>
         </div>
         """
 
